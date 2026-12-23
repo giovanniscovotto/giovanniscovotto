@@ -1,4 +1,4 @@
-"""Draw the README pictures: the name keys (light and dark) and the link keys.
+"""Draw the README pictures: the name keys and the link keys.
 
 Usage: uv run --with fonttools --with brotli python tools/draw.py familjen-grotesk.woff2 assets
 
@@ -13,7 +13,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-NAVY, PINK, CORAL, LILAC, LILAC_SIDE = "#10163a", "#f2b5c9", "#ff6b63", "#c9c6f2", "#7b78bd"
+NAVY, CORAL, LILAC, LILAC_SIDE = "#10163a", "#ff6b63", "#c9c6f2", "#7b78bd"
 
 
 class Font:
@@ -47,14 +47,12 @@ def key(x, y, w, h, r, depth, cap, side):
             f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{r}" fill="{cap}" fill-opacity=".55"/>' + rect(x, y + 2, w, h - 2, r, cap))
 
 
-def name(bold, dark):
-    """Eight keys. Light mode types the first name, dark mode the surname, like a click on the site."""
-    big, small = ("SCOVOTTO", "GIOVANNI") if dark else ("GIOVANNI", "SCOVOTTO")
-    cap, side = (PINK, "#bd7c94") if dark else (LILAC, LILAC_SIDE)
+def name(bold):
+    """Eight keys: the first name, with the surname in the small letters."""
     s, gap, out = 79, 7, []
-    for i, (a, b) in enumerate(zip(big, small)):
+    for i, (a, b) in enumerate(zip("GIOVANNI", "SCOVOTTO")):
         x = i * (s + gap)
-        out += [key(x, 0, s, s, 17, 9, cap, side), bold.text(a, x + (s - bold.width(a, 46)) / 2, 56, 46, NAVY),
+        out += [key(x, 0, s, s, 17, 9, LILAC, LILAC_SIDE), bold.text(a, x + (s - bold.width(a, 46)) / 2, 56, 46, NAVY),
                 bold.text(b, x + s - 10 - bold.width(b, 17), 71, 17, NAVY)]
     return svg(8 * s + 7 * gap, s + 9, *out)
 
@@ -70,8 +68,7 @@ if __name__ == "__main__":
     bold = Font(font, 700)
     dst.mkdir(parents=True, exist_ok=True)
     files = {f"key-{t.lower()}": link(bold, t, t == "Website") for t in ("Website", "CV", "LinkedIn", "Email")}
-    for mode in ("light", "dark"):
-        files[f"name-{mode}"] = name(bold, mode == "dark")
+    files["name"] = name(bold)
     for stem, text in files.items():
         (dst / f"{stem}.svg").write_text(text, encoding="utf-8")
         print(stem, len(text))

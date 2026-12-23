@@ -1,8 +1,5 @@
 <p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/name-dark.svg">
-  <img src="assets/name-light.svg" width="681" alt="Giovanni Scovotto, typed on eight keyboard keys">
-</picture>
+<img src="assets/name.svg" width="681" alt="Giovanni Scovotto, typed on eight keyboard keys">
 </p>
 
 I'm a cybersecurity master's student at DTU in Copenhagen, currently looking for an internship in **cybersecurity** for **summer 2027**, mainly in application security or identity and access management.
