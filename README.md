@@ -14,6 +14,6 @@ I've run Google Workspace accounts and access for 60+ people at BEST, a student 
 </p>
 
 - [**MCP Authority Audit**](https://github.com/giovanniscovotto/mcp-authority-audit): some AI tools ask who approved an action, then believe whatever the AI types. I built a static analyser in Python that looks for them and ran it on 200 randomly sampled Python MCP servers. I also replayed forged calls on 5 likely cases and confirmed 4. All four are low severity or informational, so none of them gets a logo.
-- [**CI/CD pipeline just for my CV**](https://github.com/giovanniscovotto/giovanni-scovotto-cv): I fix a typo, and the PDF behind my CV link updates itself. Every action is pinned to a commit SHA and only one job can write to the repo. It's a lot of security for one page.
+- [**CI/CD pipeline just for my CV**](https://github.com/giovanniscovotto/giovanni-scovotto-cv): I fix a typo, and the PDF behind my CV link updates itself. Every action is pinned to a commit SHA and only one job can write to the repo. The CV itself is in a private repo, so this one has the pipeline and a sample CV. It's a lot of security for one page.
 
 There's more on [giovanniscovotto.it](https://giovanniscovotto.it): a Hitachi Rail challenge my team won (partly under NDA), a CRM that blocks pineapple pizza, and a robot that checks your ticket.
